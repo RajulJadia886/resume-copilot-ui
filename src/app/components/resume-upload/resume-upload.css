@@ -1,0 +1,66 @@
+.resume-container {
+  max-width: 800px;
+  margin: 50px auto;
+  padding: 30px;
+}
+
+h1 {
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.success {
+  margin-top: 20px;
+  padding: 15px;
+  border: 1px solid green;
+  border-radius: 6px;
+  background: #e8f5e9;
+  color: #1b5e20;
+  font-weight: 600;
+}
+
+.error {
+  margin-top: 20px;
+  padding: 15px;
+  border: 1px solid red;
+  border-radius: 6px;
+  background: #ffebee;
+  color: #b71c1c;
+  font-weight: 600;
+}
