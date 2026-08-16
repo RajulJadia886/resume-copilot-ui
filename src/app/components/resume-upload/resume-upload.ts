@@ -1,12 +1,10 @@
 import { Component, inject, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 
 import { ResumeService } from '../../services/resume.service';
 
 @Component({
   selector: 'app-resume-upload',
   standalone: true,
-  imports: [FormsModule],
   templateUrl: './resume-upload.html',
   styleUrl: './resume-upload.css'
 })
@@ -14,34 +12,74 @@ export class ResumeUploadComponent {
 
   private readonly resumeService = inject(ResumeService);
 
-  fileName = '';
-  content = '';
-
-  savedResumeId = signal<number | null>(null);
+  selectedFile = signal<File | null>(null);
+  uploadedFileName = signal('');
   errorMessage = signal('');
+  successMessage = signal('');
 
-  saveResume(): void {
+  onFileSelected(event: Event): void {
 
-    this.errorMessage.set('');
-    this.savedResumeId.set(null);
+    const input = event.target as HTMLInputElement;
 
-    if (!this.fileName || !this.content) {
-      this.errorMessage.set('Please enter the file name and resume content.');
+    if (!input.files || input.files.length === 0) {
       return;
     }
 
-    this.resumeService.createResume({
-      fileName: this.fileName,
-      content: this.content
-    }).subscribe({
-      next: resume => {
-        console.log(resume);
-        this.savedResumeId.set(resume.id);
-      },
-      error: error => {
-        console.error(error);
-        this.errorMessage.set('Unable to save the resume.');
-      }
-    });
+    const file = input.files[0];
+
+    const allowedTypes = [
+      'application/pdf',
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+      this.errorMessage.set(
+        'Only PDF and DOCX files are supported.'
+      );
+
+      this.selectedFile.set(null);
+      return;
+    }
+
+    this.errorMessage.set('');
+    this.selectedFile.set(file);
+    this.uploadedFileName.set(file.name);
+  }
+
+  uploadResume(): void {
+
+    const file = this.selectedFile();
+
+    if (!file) {
+      this.errorMessage.set(
+        'Please select a resume first.'
+      );
+
+      return;
+    }
+
+    this.errorMessage.set('');
+    this.successMessage.set('');
+
+    this.resumeService.uploadResume(file)
+      .subscribe({
+        next: response => {
+
+          console.log('Upload successful:', response);
+
+          this.successMessage.set(
+            `Resume "${response.fileName}" uploaded successfully.`
+          );
+        },
+
+        error: error => {
+
+          console.error('Upload failed:', error);
+
+          this.errorMessage.set(
+            'Unable to upload the resume.'
+          );
+        }
+      });
   }
 }

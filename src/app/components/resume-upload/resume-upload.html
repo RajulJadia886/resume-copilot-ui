@@ -3,52 +3,45 @@
   <h1>AI Resume Copilot</h1>
 
   <p class="subtitle">
-    Upload your resume and prepare it for AI-powered analysis.
+    Upload your resume for AI-powered analysis.
   </p>
 
   <div class="form-group">
 
-    <label for="fileName">
-      Resume File Name
+    <label for="resume">
+      Select Resume
     </label>
 
     <input
-      id="fileName"
-      type="text"
-      [(ngModel)]="fileName"
-      placeholder="e.g. Rajul_Resume.pdf"
+      id="resume"
+      type="file"
+      accept=".pdf,.docx"
+      (change)="onFileSelected($event)"
     />
 
   </div>
 
-  <div class="form-group">
+  @if (uploadedFileName()) {
 
-    <label for="content">
-      Resume Content
-    </label>
+    <p>
+      Selected file:
+      <strong>{{ uploadedFileName() }}</strong>
+    </p>
 
-    <textarea
-      id="content"
-      [(ngModel)]="content"
-      rows="12"
-      placeholder="Paste your resume content here..."
-    ></textarea>
-
-  </div>
+  }
 
   <button
     type="button"
-    (click)="saveResume()">
+    (click)="uploadResume()">
 
-    Save Resume
+    Upload Resume
 
   </button>
 
-  @if (savedResumeId() !== null) {
+  @if (successMessage()) {
 
     <div class="success">
-      Resume saved successfully!
-      Resume ID: {{ savedResumeId() }}
+      {{ successMessage() }}
     </div>
 
   }

@@ -27,4 +27,20 @@ export class ResumeService{
       `${this.apiUrl}/${id}`
     );
   }
+  uploadResume(file: File) {
+
+  const formData = new FormData();
+
+  formData.append('file', file);
+
+  return this.http.post<{
+    fileName: string;
+    contentType: string;
+    fileSize: number;
+    path: string;
+  }>(
+    `${this.apiUrl}/upload`,
+    formData
+  );
+}
 }
